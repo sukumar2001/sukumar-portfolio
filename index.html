@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Sukumar G — Production Support Analyst L2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Mono:wght@300;400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --cream:#f5f0e8;
+  --white:#fafaf8;
+  --ink:#0e0e0e;
+  --mid:#6b6b6b;
+  --light:#a0a0a0;
+  --border:#ddd8ce;
+  --border2:#c8c2b6;
+  --accent:#e63429;
+  --accent2:#1a6b3c;
+  --gold:#b8860b;
+  --blue:#1a3d6b;
+  --font-d:'Playfair Display',serif;
+  --font-m:'DM Mono',monospace;
+  --font-s:'Outfit',sans-serif;
+}
+html{scroll-behavior:smooth;}
+body{background:var(--white);color:var(--ink);font-family:var(--font-s);overflow-x:hidden;cursor:none;-webkit-font-smoothing:antialiased;}
+a{text-decoration:none;color:inherit;}
+
+/* CURSOR — desktop only */
+#cur{position:fixed;width:10px;height:10px;background:var(--ink);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .2s,height .2s,background .2s,border-radius .2s;mix-blend-mode:multiply;}
+#curt{position:fixed;width:38px;height:38px;border:1.5px solid rgba(14,14,14,.22);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);}
+body:has(.hov:hover) #cur{width:50px;height:50px;background:var(--accent);border-radius:4px;}
+body:has(.hov:hover) #curt{opacity:0;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;justify-content:space-between;align-items:center;padding:20px 60px;background:rgba(250,250,248,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--border);}
+.nav-logo{font-family:var(--font-d);font-size:1.3rem;font-weight:700;color:var(--ink);}
+.nav-logo span{color:var(--accent);}
+.nav-links{display:flex;gap:36px;list-style:none;}
+.nav-links a{font-family:var(--font-m);font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mid);position:relative;padding-bottom:3px;transition:color .3s;}
+.nav-links a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:1.5px;background:var(--accent);transition:width .3s;}
+.nav-links a:hover{color:var(--ink);}
+.nav-links a:hover::after{width:100%;}
+.nav-right{display:flex;align-items:center;gap:8px;font-family:var(--font-m);font-size:.58rem;letter-spacing:.15em;text-transform:uppercase;color:var(--mid);}
+.nav-dot{width:7px;height:7px;border-radius:50%;background:var(--accent2);box-shadow:0 0 6px var(--accent2);animation:nd 2.5s ease-in-out infinite;flex-shrink:0;}
+@keyframes nd{0%,100%{opacity:1;}50%{opacity:.3;}}
+
+/* HAMBURGER */
+.nav-burger{display:none;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:38px;height:38px;background:none;border:1.5px solid var(--border2);cursor:pointer;padding:8px 7px;transition:border-color .2s;}
+.nav-burger:hover{border-color:var(--accent);}
+.nav-burger span{display:block;width:18px;height:1.5px;background:var(--ink);transition:all .3s;}
+.nav-burger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg);}
+.nav-burger.open span:nth-child(2){opacity:0;}
+.nav-burger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg);}
+
+/* MOBILE MENU */
+.mob-menu{position:fixed;inset:0;z-index:300;background:var(--white);display:flex;flex-direction:column;justify-content:center;align-items:center;transform:translateX(100%);transition:transform .45s cubic-bezier(.16,1,.3,1);}
+.mob-menu.open{transform:translateX(0);}
+.mob-close{position:absolute;top:18px;right:18px;font-size:1rem;color:var(--mid);background:none;border:1.5px solid var(--border2);width:38px;height:38px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:border-color .2s,color .2s;}
+.mob-close:hover{border-color:var(--accent);color:var(--accent);}
+.mob-nav{display:flex;flex-direction:column;align-items:center;width:100%;}
+.mob-link{font-family:var(--font-d);font-size:clamp(2rem,9vw,2.8rem);font-weight:700;color:var(--ink);padding:14px 40px;width:100%;text-align:center;border-bottom:1px solid var(--border);transition:color .2s,background .2s;letter-spacing:-.01em;}
+.mob-link:first-child{border-top:1px solid var(--border);}
+.mob-link:hover{color:var(--accent);background:var(--cream);}
+.mob-footer{position:absolute;bottom:28px;display:flex;align-items:center;gap:8px;font-family:var(--font-m);font-size:.56rem;letter-spacing:.15em;text-transform:uppercase;color:var(--mid);}
+
+/* HERO */
+#hero{min-height:100vh;padding:130px 60px 80px;display:grid;grid-template-columns:1fr 380px;gap:60px;align-items:center;border-bottom:1px solid var(--border);position:relative;}
+.hero-grid-bg{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:60px 60px;opacity:.35;mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black 20%,transparent 100%);}
+.hero-left{position:relative;z-index:1;}
+.hero-issue{font-family:var(--font-m);font-size:.58rem;letter-spacing:.28em;text-transform:uppercase;color:var(--mid);margin-bottom:22px;display:flex;align-items:center;gap:14px;opacity:0;animation:fu .8s .1s ease forwards;}
+.hero-issue::before{content:'';display:block;width:38px;height:1px;background:var(--mid);flex-shrink:0;}
+.hero-name{font-family:var(--font-d);font-size:clamp(4.5rem,10vw,9rem);font-weight:900;line-height:.88;letter-spacing:-.02em;opacity:0;animation:fu 1s .25s cubic-bezier(.16,1,.3,1) forwards;}
+.hero-name .red{color:var(--accent);}
+.hero-rule{width:100%;height:1.5px;background:var(--ink);margin:22px 0;opacity:0;animation:fu .6s .5s ease forwards;}
+.hero-sub{font-family:var(--font-d);font-style:italic;font-size:clamp(1rem,2.5vw,1.7rem);color:var(--mid);opacity:0;animation:fu .8s .6s ease forwards;}
+.hero-desc{font-size:.87rem;line-height:1.9;color:var(--mid);margin-top:24px;max-width:520px;opacity:0;animation:fu .8s .75s ease forwards;}
+.hero-btns{display:flex;gap:12px;margin-top:36px;opacity:0;animation:fu .8s .9s ease forwards;}
+.btn-fill{display:inline-flex;align-items:center;gap:10px;padding:13px 28px;background:var(--ink);color:var(--white);font-family:var(--font-m);font-size:.62rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;transition:background .25s,transform .2s;}
+.btn-fill:hover{background:var(--accent);transform:translateY(-2px);}
+.btn-stroke{display:inline-flex;align-items:center;gap:10px;padding:12px 28px;border:1.5px solid var(--ink);color:var(--ink);font-family:var(--font-m);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;transition:background .25s,color .25s;}
+.btn-stroke:hover{background:var(--ink);color:var(--white);}
+.hero-right{position:relative;z-index:1;display:flex;flex-direction:column;gap:0;opacity:0;animation:fu .9s .4s ease forwards;}
+.hero-panel{background:var(--cream);border:1px solid var(--border);padding:26px;}
+.hero-panel+.hero-panel{border-top:none;}
+.hp-label{font-family:var(--font-m);font-size:.52rem;letter-spacing:.2em;text-transform:uppercase;color:var(--light);margin-bottom:5px;}
+.hp-val{font-family:var(--font-d);font-size:1rem;font-weight:700;color:var(--ink);}
+.hp-sub{font-size:.7rem;color:var(--mid);margin-top:2px;}
+.hero-stat-row{display:grid;grid-template-columns:1fr 1fr;gap:0;}
+.hero-stat{background:var(--ink);padding:22px;display:flex;flex-direction:column;gap:4px;}
+.hero-stat+.hero-stat{border-left:1px solid rgba(255,255,255,.1);}
+.hs-n{font-family:var(--font-d);font-size:2.2rem;font-weight:900;color:var(--white);line-height:1;}
+.hs-l{font-family:var(--font-m);font-size:.5rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.4);}
+.hero-scroll{position:absolute;bottom:32px;left:60px;display:flex;align-items:center;gap:14px;font-family:var(--font-m);font-size:.54rem;letter-spacing:.22em;text-transform:uppercase;color:var(--light);opacity:0;animation:fu .8s 1.3s ease forwards;}
+.sh-line{width:56px;height:1px;background:var(--light);position:relative;overflow:hidden;}
+.sh-line::after{content:'';position:absolute;top:0;left:-100%;width:50%;height:100%;background:var(--accent);animation:sl 2.5s ease-in-out infinite;}
+@keyframes sl{0%{left:-100%;}100%{left:200%;}}
+@keyframes fu{from{opacity:0;transform:translateY(26px);}to{opacity:1;transform:translateY(0);}}
+
+/* MARQUEE */
+.mq{border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:13px 0;overflow:hidden;background:var(--cream);}
+.mq-track{display:flex;width:max-content;animation:mq 35s linear infinite;}
+.mq-item{font-family:var(--font-m);font-size:.58rem;letter-spacing:.22em;text-transform:uppercase;color:var(--mid);white-space:nowrap;padding:0 34px;display:flex;align-items:center;gap:34px;}
+.mq-item::after{content:'◆';color:var(--accent);font-size:.4rem;}
+@keyframes mq{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+
+/* SHARED */
+.section{position:relative;z-index:2;}
+.s-eyebrow{font-family:var(--font-m);font-size:.55rem;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);margin-bottom:12px;display:flex;align-items:center;gap:12px;}
+.s-eyebrow::before{content:'';display:block;width:22px;height:1.5px;background:var(--accent);flex-shrink:0;}
+.s-title{font-family:var(--font-d);font-size:clamp(2.5rem,6vw,5rem);font-weight:900;line-height:.92;letter-spacing:-.02em;color:var(--ink);}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1);}
+.reveal.on{opacity:1;transform:translateY(0);}
+.d1{transition-delay:.1s;}.d2{transition-delay:.2s;}.d3{transition-delay:.3s;}.d4{transition-delay:.4s;}.d5{transition-delay:.5s;}
+
+/* ABOUT */
+#about{padding:100px 60px;display:grid;grid-template-columns:1fr 1fr;gap:100px;border-bottom:1px solid var(--border);}
+.about-big{font-family:var(--font-d);font-size:clamp(1.4rem,2.8vw,2.2rem);font-weight:700;line-height:1.28;color:var(--ink);margin-top:20px;margin-bottom:34px;}
+.about-big em{color:var(--accent);font-style:italic;}
+.about-body{font-size:.84rem;line-height:2;color:var(--mid);}
+.about-body p+p{margin-top:16px;}
+.about-body strong{color:var(--ink);font-weight:600;}
+.about-right{padding-top:84px;}
+.ig{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--border);margin-bottom:22px;}
+.ic{padding:16px 18px;border-right:1px solid var(--border);border-bottom:1px solid var(--border);}
+.ic:nth-child(even){border-right:none;}
+.ic:nth-last-child(-n+2){border-bottom:none;}
+.ic-l{font-family:var(--font-m);font-size:.5rem;letter-spacing:.2em;text-transform:uppercase;color:var(--light);margin-bottom:4px;}
+.ic-v{font-size:.8rem;font-weight:500;color:var(--ink);}
+.agile-box{background:var(--cream);border:1px solid var(--border);padding:24px;position:relative;overflow:hidden;}
+.agile-box::before{content:'AGILE';position:absolute;top:12px;right:16px;font-family:var(--font-d);font-size:3.5rem;font-weight:900;color:rgba(14,14,14,.04);line-height:1;pointer-events:none;}
+.ab-hd{font-family:var(--font-m);font-size:.55rem;letter-spacing:.22em;text-transform:uppercase;color:var(--accent2);margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+.ab-hd::before{content:'⟳';font-size:.9rem;}
+.ab-txt{font-size:.76rem;line-height:1.8;color:var(--mid);margin-bottom:13px;}
+.ab-txt strong{color:var(--ink);font-weight:600;}
+.ab-tags{display:flex;gap:5px;flex-wrap:wrap;}
+.abtag{font-family:var(--font-m);font-size:.5rem;letter-spacing:.1em;text-transform:uppercase;padding:4px 9px;border:1px solid var(--border2);color:var(--mid);}
+.abtag.a{border-color:var(--accent2);color:var(--accent2);}
+.abtag.g{border-color:var(--gold);color:var(--gold);}
+
+/* SKILLS */
+#skills{padding:80px 60px 100px;border-bottom:1px solid var(--border);}
+.sk-hd{margin-bottom:52px;}
+.sk-grid{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--border);}
+.sk-card{padding:34px;border-right:1px solid var(--border);border-bottom:1px solid var(--border);position:relative;overflow:hidden;transition:background .3s;}
+.sk-card:hover{background:var(--cream);}
+.sk-card:nth-child(3n){border-right:none;}
+.sk-card:nth-child(n+4){border-bottom:none;}
+.sk-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent);transform:scaleY(0);transform-origin:bottom;transition:transform .4s cubic-bezier(.16,1,.3,1);}
+.sk-card:hover::before{transform:scaleY(1);}
+.sk-num{font-family:var(--font-d);font-size:3rem;font-weight:900;color:rgba(14,14,14,.05);line-height:1;margin-bottom:-8px;}
+.sk-name{font-family:var(--font-d);font-size:1.1rem;font-weight:700;color:var(--ink);margin-bottom:14px;}
+.sk-tags{display:flex;flex-wrap:wrap;gap:5px;}
+.sk-tag{font-family:var(--font-m);font-size:.5rem;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;background:rgba(14,14,14,.04);border:1px solid var(--border2);color:var(--mid);}
+
+/* EXPERIENCE */
+#experience{padding:80px 60px 100px;border-bottom:1px solid var(--border);}
+.exp-layout{display:grid;grid-template-columns:280px 1fr;gap:80px;margin-top:52px;}
+.exp-company-card{background:var(--ink);color:var(--white);padding:26px;margin-bottom:14px;}
+.ec-label{font-family:var(--font-m);font-size:.5rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:7px;}
+.ec-name{font-family:var(--font-d);font-size:1.05rem;font-weight:700;line-height:1.2;margin-bottom:6px;}
+.ec-period{font-family:var(--font-m);font-size:.56rem;color:rgba(255,255,255,.45);margin-bottom:12px;}
+.ec-type{font-family:var(--font-m);font-size:.52rem;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.55);display:inline-block;}
+.exp-clients{background:var(--cream);border:1px solid var(--border);padding:18px;}
+.ecl-label{font-family:var(--font-m);font-size:.5rem;letter-spacing:.2em;text-transform:uppercase;color:var(--light);margin-bottom:9px;}
+.ecl-tag{display:inline-block;font-family:var(--font-m);font-size:.54rem;letter-spacing:.08em;padding:3px 7px;border:1px solid var(--border2);color:var(--mid);margin:2px 2px 2px 0;}
+.exp-role{font-family:var(--font-d);font-size:clamp(1.8rem,4vw,2.9rem);font-weight:900;line-height:1;margin-bottom:6px;}
+.exp-subtitle{font-family:var(--font-d);font-style:italic;font-size:1rem;color:var(--mid);margin-bottom:32px;}
+.exp-section-label{font-family:var(--font-m);font-size:.53rem;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin:26px 0 10px;display:flex;align-items:center;gap:10px;}
+.exp-section-label::before{content:'';display:block;width:13px;height:1.5px;background:var(--accent);flex-shrink:0;}
+.exp-ul{list-style:none;}
+.exp-ul li{display:flex;gap:13px;align-items:flex-start;font-size:.8rem;line-height:1.85;color:var(--mid);padding:12px 0;border-bottom:1px solid var(--border);}
+.exp-ul li::before{content:'—';color:var(--accent);flex-shrink:0;font-weight:700;}
+.exp-ul li strong{color:var(--ink);font-weight:600;}
+.jira-box{margin-top:26px;background:var(--cream);border:1.5px solid var(--border2);padding:22px;display:flex;gap:16px;align-items:flex-start;}
+.jira-icon{font-size:1.4rem;flex-shrink:0;}
+.jira-body strong{display:block;font-family:var(--font-m);font-size:.56rem;letter-spacing:.16em;text-transform:uppercase;color:var(--blue);margin-bottom:5px;}
+.jira-body p{font-size:.76rem;line-height:1.75;color:var(--mid);}
+.jira-pills{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px;}
+.jp{font-family:var(--font-m);font-size:.5rem;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border:1px solid var(--border2);color:var(--mid);}
+.jp.b{border-color:var(--blue);color:var(--blue);}
+.jp.g{border-color:var(--gold);color:var(--gold);}
+
+/* PROJECTS */
+#projects{padding:80px 60px 100px;border-bottom:1px solid var(--border);}
+.proj-grid{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--border);margin-top:52px;}
+.proj-card{padding:42px;border-right:1px solid var(--border);border-bottom:1px solid var(--border);position:relative;transition:background .3s;overflow:hidden;}
+.proj-card.wide{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start;}
+.proj-card.no-right{border-right:none;}
+.proj-card.no-bottom{border-bottom:none;}
+.proj-card:hover{background:var(--cream);}
+.proj-idx{font-family:var(--font-d);font-size:4.5rem;font-weight:900;color:rgba(14,14,14,.04);line-height:1;position:absolute;top:18px;right:24px;pointer-events:none;}
+.proj-cat{font-family:var(--font-m);font-size:.52rem;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:11px;}
+.proj-title{font-family:var(--font-d);font-size:clamp(1.3rem,2.5vw,2rem);font-weight:700;line-height:1.1;margin-bottom:13px;color:var(--ink);}
+.proj-desc{font-size:.78rem;line-height:1.9;color:var(--mid);margin-bottom:18px;}
+.proj-bullets{list-style:none;display:flex;flex-direction:column;gap:7px;margin-bottom:20px;}
+.proj-bullets li{font-size:.74rem;color:var(--mid);line-height:1.7;display:flex;gap:9px;}
+.proj-bullets li::before{content:'→';color:var(--accent);flex-shrink:0;font-weight:700;}
+.proj-bullets li strong{color:var(--ink);font-weight:600;}
+.proj-tags{display:flex;flex-wrap:wrap;gap:5px;}
+.proj-tag{font-family:var(--font-m);font-size:.5rem;letter-spacing:.1em;text-transform:uppercase;padding:3px 7px;background:rgba(14,14,14,.04);border:1px solid var(--border2);color:var(--mid);}
+.code-mock{background:var(--ink);padding:20px;}
+.cm-bar{display:flex;gap:6px;margin-bottom:13px;}
+.cm-dot{width:8px;height:8px;border-radius:50%;}
+.cm-hd{font-family:var(--font-m);font-size:.53rem;color:rgba(0,210,90,.5);letter-spacing:.1em;margin-bottom:11px;}
+.cm-line{height:7px;border-radius:1px;background:rgba(255,255,255,.08);margin-bottom:8px;}
+@keyframes cf{0%,100%{opacity:.2;}50%{opacity:.75;}}
+.cm-line{animation:cf 3s ease-in-out infinite;}
+.cm-line:nth-child(2){animation-delay:.15s;width:80%;}
+.cm-line:nth-child(3){animation-delay:.3s;width:55%;}
+.cm-line:nth-child(4){animation-delay:.45s;width:90%;}
+.cm-line:nth-child(5){animation-delay:.6s;width:40%;}
+.cm-line:nth-child(6){animation-delay:.75s;width:70%;}
+.cm-line:nth-child(7){animation-delay:.9s;width:62%;}
+.cm-status{font-family:var(--font-m);font-size:.55rem;letter-spacing:.08em;color:rgba(0,210,90,.55);margin-top:9px;}
+.cm-status2{font-family:var(--font-m);font-size:.52rem;letter-spacing:.08em;color:rgba(255,195,0,.4);margin-top:4px;}
+
+/* EDUCATION */
+#education{padding:80px 60px 100px;border-bottom:1px solid var(--border);}
+.edu-grid{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--border);margin-top:52px;}
+.edu-card{padding:32px;border-right:1px solid var(--border);transition:background .3s;}
+.edu-card:last-child{border-right:none;}
+.edu-card:hover{background:var(--cream);}
+.edu-icon{font-size:1.4rem;margin-bottom:14px;}
+.edu-deg{font-family:var(--font-d);font-size:.98rem;font-weight:700;line-height:1.2;color:var(--ink);margin-bottom:7px;}
+.edu-school{font-size:.72rem;color:var(--mid);line-height:1.55;margin-bottom:14px;}
+.edu-score{font-family:var(--font-d);font-size:1.8rem;font-weight:900;color:var(--ink);}
+.edu-score span{font-size:.88rem;font-weight:400;color:var(--mid);}
+.edu-year{font-family:var(--font-m);font-size:.52rem;letter-spacing:.12em;color:var(--light);margin-top:5px;}
+.cert-strip{border:1px solid var(--border);border-top:none;display:flex;align-items:center;gap:22px;padding:24px 32px;transition:background .3s;}
+.cert-strip:hover{background:var(--cream);}
+.cert-ico{font-size:1.7rem;flex-shrink:0;}
+.cert-name{font-size:.84rem;font-weight:500;color:var(--ink);margin-bottom:3px;}
+.cert-by{font-family:var(--font-m);font-size:.56rem;letter-spacing:.1em;color:var(--gold);}
+
+/* CONTACT */
+#contact{padding:80px 60px 120px;}
+.contact-wrap{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--border);margin-top:52px;}
+.contact-left{padding:56px;background:var(--ink);color:var(--white);position:relative;overflow:hidden;}
+.contact-left::before{content:'HELLO.';position:absolute;bottom:-16px;left:-8px;font-family:var(--font-d);font-size:7rem;font-weight:900;color:rgba(255,255,255,.04);line-height:1;pointer-events:none;white-space:nowrap;}
+.contact-big{font-family:var(--font-d);font-size:clamp(2.3rem,5vw,4.2rem);font-weight:900;line-height:.9;letter-spacing:-.02em;}
+.contact-big span{color:var(--accent);}
+.contact-sub{font-size:.78rem;line-height:1.9;color:rgba(255,255,255,.45);margin-top:22px;max-width:320px;}
+.contact-right{display:flex;flex-direction:column;}
+.c-link{display:flex;justify-content:space-between;align-items:center;padding:26px 36px;border-bottom:1px solid var(--border);color:var(--ink);transition:background .22s,color .22s;}
+.c-link:last-child{border-bottom:none;}
+.c-link:hover{background:var(--cream);}
+.c-link:hover .c-arr{opacity:1;transform:translateX(0);}
+.c-left{display:flex;flex-direction:column;gap:3px;}
+.c-type{font-family:var(--font-m);font-size:.5rem;letter-spacing:.2em;text-transform:uppercase;color:var(--light);}
+.c-val{font-size:.84rem;font-weight:500;color:var(--ink);}
+.c-arr{font-size:.9rem;color:var(--accent);opacity:0;transform:translateX(-8px);transition:opacity .22s,transform .22s;}
+
+/* FOOTER */
+footer{background:var(--ink);color:rgba(255,255,255,.4);padding:26px 60px;display:flex;justify-content:space-between;align-items:center;}
+.ft-logo{font-family:var(--font-d);font-size:1.1rem;font-weight:700;color:var(--white);}
+.ft-c{font-family:var(--font-m);font-size:.54rem;letter-spacing:.12em;}
+.ft-r{font-family:var(--font-m);font-size:.54rem;letter-spacing:.08em;}
+
+/* ═══ TABLET ═══ */
+@media(max-width:1024px){
+  nav{padding:18px 28px;}
+  .nav-links{display:none;}
+  #hero{grid-template-columns:1fr;padding:110px 28px 72px;gap:32px;min-height:auto;}
+  .hero-right{order:-1;}
+  .hero-scroll{left:28px;}
+  #about{grid-template-columns:1fr;gap:40px;padding:72px 28px;}
+  .about-right{padding-top:0;}
+  #skills{padding:64px 28px 80px;}
+  .sk-grid{grid-template-columns:1fr 1fr;}
+  .sk-card:nth-child(3n){border-right:1px solid var(--border);}
+  .sk-card:nth-child(2n){border-right:none;}
+  .sk-card:nth-child(n+4){border-bottom:1px solid var(--border);}
+  .sk-card:nth-child(n+5){border-bottom:none;}
+  #experience{padding:64px 28px 80px;}
+  .exp-layout{grid-template-columns:1fr;gap:28px;}
+  #projects{padding:64px 28px 80px;}
+  .proj-grid{grid-template-columns:1fr;}
+  .proj-card.wide{grid-column:unset;grid-template-columns:1fr;gap:24px;}
+  .proj-card.no-right{border-right:1px solid var(--border);}
+  .proj-card.no-bottom{border-bottom:none;}
+  #education{padding:64px 28px 80px;}
+  .edu-grid{grid-template-columns:1fr;}
+  .edu-card{border-right:none;border-bottom:1px solid var(--border);}
+  .edu-card:last-child{border-bottom:none;}
+  #contact{padding:64px 28px 80px;}
+  .contact-wrap{grid-template-columns:1fr;}
+  footer{padding:22px 28px;flex-direction:column;gap:8px;text-align:center;}
+}
+
+/* ═══ MOBILE ═══ */
+@media(max-width:600px){
+  #cur,#curt{display:none;}
+  body{cursor:auto;}
+
+  /* NAV */
+  nav{padding:15px 20px;}
+  .nav-logo{font-size:1.1rem;}
+  .nav-links{display:none;}
+  .nav-right .nav-status-txt{display:none;}
+  .nav-burger{display:flex;}
+
+  /* HERO */
+  #hero{
+    grid-template-columns:1fr;
+    padding:88px 20px 56px;
+    gap:24px;
+    min-height:auto;
+  }
+  .hero-grid-bg{display:none;}
+  .hero-issue{font-size:.5rem;letter-spacing:.16em;margin-bottom:16px;flex-wrap:wrap;row-gap:4px;}
+  .hero-issue::before{width:24px;}
+  .hero-name{font-size:clamp(3.5rem,17vw,5rem);}
+  .hero-rule{margin:16px 0;}
+  .hero-sub{font-size:clamp(.95rem,4.5vw,1.25rem);line-height:1.45;}
+  .hero-desc{font-size:.8rem;line-height:1.85;margin-top:14px;}
+  .hero-btns{flex-direction:column;gap:10px;margin-top:24px;}
+  .btn-fill,.btn-stroke{width:100%;justify-content:center;padding:15px 22px;font-size:.63rem;}
+  .hero-right{
+    order:-1;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:0;
+    background:var(--border);
+    border:none;
+  }
+  .hero-panel{border:none;border-right:1px solid var(--border);border-bottom:1px solid var(--border);padding:16px;}
+  .hero-panel:first-child{grid-column:1/-1;border-right:none;}
+  .hero-panel:nth-child(3){border-right:none;}
+  .hp-label{font-size:.48rem;letter-spacing:.14em;}
+  .hp-val{font-size:.88rem;}
+  .hp-sub{font-size:.63rem;}
+  .hero-stat-row{grid-column:1/-1;grid-template-columns:1fr 1fr;}
+  .hero-stat{padding:16px 18px;border-top:1px solid rgba(255,255,255,.08);}
+  .hs-n{font-size:1.8rem;}
+  .hs-l{font-size:.46rem;}
+  .hero-scroll{display:none;}
+
+  /* MARQUEE */
+  .mq-item{font-size:.52rem;letter-spacing:.12em;padding:0 22px;gap:22px;}
+
+  /* ABOUT */
+  #about{padding:60px 20px;gap:32px;}
+  .s-eyebrow{font-size:.48rem;letter-spacing:.2em;}
+  .s-title{font-size:clamp(2rem,9.5vw,2.8rem);}
+  .about-big{font-size:clamp(1.1rem,5vw,1.5rem);margin-bottom:22px;margin-top:14px;}
+  .about-body{font-size:.8rem;line-height:1.88;}
+  .about-right{padding-top:0;}
+  .ig{grid-template-columns:1fr 1fr;}
+  .ic{padding:13px 14px;}
+  .ic-l{font-size:.46rem;}
+  .ic-v{font-size:.75rem;}
+  .agile-box{padding:18px;}
+  .agile-box::before{font-size:2.2rem;}
+  .ab-hd{font-size:.5rem;}
+  .ab-txt{font-size:.73rem;}
+  .abtag{font-size:.46rem;padding:3px 7px;}
+
+  /* SKILLS */
+  #skills{padding:56px 20px 68px;}
+  .sk-hd{margin-bottom:30px;}
+  .sk-grid{grid-template-columns:1fr;}
+  .sk-card{border-right:none !important;border-bottom:1px solid var(--border) !important;padding:24px 20px;}
+  .sk-card:last-child{border-bottom:none !important;}
+  .sk-card:nth-child(n+4){border-bottom:1px solid var(--border) !important;}
+  .sk-card:last-child{border-bottom:none !important;}
+  .sk-card::before{width:100%;height:3px;top:0;left:0;bottom:auto;transform:scaleX(0);transform-origin:left;}
+  .sk-card:hover::before{transform:scaleX(1);}
+  .sk-num{font-size:2.2rem;margin-bottom:-4px;}
+  .sk-name{font-size:1rem;margin-bottom:11px;}
+  .sk-tag{font-size:.46rem;padding:3px 6px;}
+
+  /* EXPERIENCE */
+  #experience{padding:56px 20px 68px;}
+  .exp-layout{grid-template-columns:1fr;gap:24px;margin-top:30px;}
+  .exp-company-card{padding:20px;}
+  .ec-label{font-size:.46rem;}
+  .ec-name{font-size:.98rem;}
+  .ec-period{font-size:.52rem;}
+  .ec-type{font-size:.48rem;padding:3px 8px;}
+  .exp-clients{padding:16px;}
+  .ecl-label{font-size:.46rem;}
+  .ecl-tag{font-size:.5rem;padding:2px 6px;}
+  .exp-role{font-size:clamp(1.5rem,8vw,2.2rem);}
+  .exp-subtitle{font-size:.82rem;margin-bottom:20px;}
+  .exp-section-label{font-size:.48rem;letter-spacing:.16em;margin:18px 0 9px;}
+  .exp-ul li{font-size:.74rem;line-height:1.8;padding:11px 0;gap:10px;}
+  .jira-box{flex-direction:column;gap:12px;padding:16px;}
+  .jira-icon{font-size:1.2rem;}
+  .jira-body strong{font-size:.52rem;letter-spacing:.12em;}
+  .jira-body p{font-size:.72rem;}
+  .jp{font-size:.46rem;padding:2px 6px;}
+
+  /* PROJECTS */
+  #projects{padding:56px 20px 68px;}
+  .proj-grid{grid-template-columns:1fr;margin-top:30px;}
+  .proj-card{padding:26px 20px;border-right:none !important;border-bottom:1px solid var(--border) !important;}
+  .proj-card:last-child{border-bottom:none !important;}
+  .proj-card.wide{grid-column:unset;grid-template-columns:1fr;gap:22px;}
+  .proj-idx{font-size:3rem;top:12px;right:16px;}
+  .proj-cat{font-size:.48rem;letter-spacing:.16em;}
+  .proj-title{font-size:clamp(1.2rem,6vw,1.6rem);}
+  .proj-desc{font-size:.74rem;line-height:1.85;}
+  .proj-bullets li{font-size:.72rem;line-height:1.7;gap:8px;}
+  .proj-tag{font-size:.46rem;padding:3px 6px;}
+  .code-mock{padding:16px;}
+  .cm-hd{font-size:.5rem;}
+  .cm-line{height:6px;margin-bottom:6px;}
+  .cm-status,.cm-status2{font-size:.5rem;}
+
+  /* EDUCATION */
+  #education{padding:56px 20px 68px;}
+  .edu-grid{grid-template-columns:1fr;margin-top:30px;}
+  .edu-card{border-right:none !important;border-bottom:1px solid var(--border) !important;padding:24px 20px;}
+  .edu-card:last-child{border-bottom:none !important;}
+  .edu-icon{font-size:1.2rem;margin-bottom:11px;}
+  .edu-deg{font-size:.9rem;margin-bottom:5px;}
+  .edu-school{font-size:.68rem;margin-bottom:11px;}
+  .edu-score{font-size:1.6rem;}
+  .edu-year{font-size:.48rem;}
+  .cert-strip{padding:18px 20px;gap:14px;}
+  .cert-ico{font-size:1.4rem;}
+  .cert-name{font-size:.78rem;}
+  .cert-by{font-size:.52rem;}
+
+  /* CONTACT */
+  #contact{padding:56px 20px 72px;}
+  .contact-wrap{grid-template-columns:1fr;margin-top:30px;}
+  .contact-left{padding:32px 22px 36px;}
+  .contact-left::before{font-size:4.5rem;bottom:-8px;left:-4px;}
+  .contact-big{font-size:clamp(2rem,9vw,2.8rem);}
+  .contact-sub{font-size:.73rem;margin-top:14px;}
+  .c-link{padding:18px 22px;}
+  .c-type{font-size:.46rem;}
+  .c-val{font-size:.8rem;}
+
+  /* FOOTER */
+  footer{padding:18px 20px;flex-direction:column;gap:7px;text-align:center;}
+  .ft-logo{font-size:.95rem;}
+  .ft-c,.ft-r{font-size:.5rem;}
+}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="curt"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Sukumar<span>.</span></div>
+  <ul class="nav-links">
+    <li><a href="#about" class="hov">About</a></li>
+    <li><a href="#skills" class="hov">Skills</a></li>
+    <li><a href="#experience" class="hov">Experience</a></li>
+    <li><a href="#projects" class="hov">Projects</a></li>
+    <li><a href="#education" class="hov">Education</a></li>
+    <li><a href="#contact" class="hov">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="nav-dot"></div>
+    <span class="nav-status-txt">Currently @ HotelHub</span>
+  </div>
+  <button class="nav-burger" id="nav-burger" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU OVERLAY -->
+<div class="mob-menu" id="mob-menu">
+  <button class="mob-close" id="mob-close">✕</button>
+  <nav class="mob-nav">
+    <a href="#about" class="mob-link">About</a>
+    <a href="#skills" class="mob-link">Skills</a>
+    <a href="#experience" class="mob-link">Experience</a>
+    <a href="#projects" class="mob-link">Projects</a>
+    <a href="#education" class="mob-link">Education</a>
+    <a href="#contact" class="mob-link">Contact</a>
+  </nav>
+  <div class="mob-footer"><div class="nav-dot"></div>Currently @ HotelHub Technology</div>
+</div>
+
+<!-- HERO -->
+<section id="hero" class="section">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-left">
+    <div class="hero-issue">Production Support Analyst L2 &nbsp;·&nbsp; Developer &nbsp;·&nbsp; AI Explorer</div>
+    <h1 class="hero-name">SUKUMAR<span class="red"> G</span></h1>
+    <div class="hero-rule"></div>
+    <p class="hero-sub">Keeping production alive — building beyond the designation.</p>
+    <p class="hero-desc">Diagnosing mission-critical failures at HotelHub, a global hotel booking SaaS platform powering CWT, Flight Centre &amp; Amex GBT. By role: Production Support L2. By instinct: engineer, tool-builder, and AI explorer.</p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn-fill hov">View My Work →</a>
+      <a href="#contact" class="btn-stroke hov">Get In Touch</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-panel">
+      <div class="hp-label">Current Role</div>
+      <div class="hp-val">Production Support Analyst L2</div>
+      <div class="hp-sub">HotelHub Technology Pvt. Ltd., Bengaluru</div>
+    </div>
+    <div class="hero-panel">
+      <div class="hp-label">Platform</div>
+      <div class="hp-val">Global Hotel Booking SaaS</div>
+      <div class="hp-sub">GDS + Non-GDS · Sabre · Travelport · Agoda</div>
+    </div>
+    <div class="hero-panel">
+      <div class="hp-label">Since</div>
+      <div class="hp-val">March 2024</div>
+      <div class="hp-sub">Bengaluru, Karnataka, India</div>
+    </div>
+    <div class="hero-stat-row">
+      <div class="hero-stat">
+        <div class="hs-n">1+</div>
+        <div class="hs-l">Year Experience</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hs-n">∞</div>
+        <div class="hs-l">Incidents Closed</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll"><div class="sh-line"></div>Scroll</div>
+</section>
+
+<!-- MARQUEE -->
+<div class="mq section">
+  <div class="mq-track">
+    <div class="mq-item">Production Support L2</div>
+    <div class="mq-item">Root Cause Analysis</div>
+    <div class="mq-item">Splunk · App Logs</div>
+    <div class="mq-item">SQL Server · MySQL</div>
+    <div class="mq-item">ASP.NET MVC · C#</div>
+    <div class="mq-item">Agile · JIRA · Scrum</div>
+    <div class="mq-item">Claude · Gemini · OpenAI</div>
+    <div class="mq-item">AI Explorer</div>
+    <div class="mq-item">SLA Management</div>
+    <div class="mq-item">GDS Integration</div>
+    <div class="mq-item">HotelHub SaaS</div>
+    <div class="mq-item">Prompt Engineering</div>
+    <div class="mq-item">Production Support L2</div>
+    <div class="mq-item">Root Cause Analysis</div>
+    <div class="mq-item">Splunk · App Logs</div>
+    <div class="mq-item">SQL Server · MySQL</div>
+    <div class="mq-item">ASP.NET MVC · C#</div>
+    <div class="mq-item">Agile · JIRA · Scrum</div>
+    <div class="mq-item">Claude · Gemini · OpenAI</div>
+    <div class="mq-item">AI Explorer</div>
+    <div class="mq-item">SLA Management</div>
+    <div class="mq-item">GDS Integration</div>
+    <div class="mq-item">HotelHub SaaS</div>
+    <div class="mq-item">Prompt Engineering</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" class="section">
+  <div class="about-left reveal">
+    <div class="s-eyebrow">Who I Am</div>
+    <h2 class="about-big">A <em>Production Support Analyst L2</em> who refuses to stop at the job title.</h2>
+    <div class="about-body">
+      <p>My official designation is <strong>Production Support Analyst L2</strong> at HotelHub Technology — a product-based SaaS company powering hotel bookings for global Travel Management Companies. Every day I keep production systems healthy: diagnosing incidents, investigating logs, tracing failures across the stack, and owning root-cause analysis end to end.</p>
+      <p>But I'm wired to <strong>go beyond the designation</strong>. When I noticed the team wasting time on repetitive log lookups, I built the <strong>MySQL Log Tool</strong> — now used organisation-wide. I'm also deeply passionate about AI — actively in the learning phase, exploring Claude, Gemini, and OpenAI APIs to understand how these tools work and how to apply them to real engineering problems.</p>
+      <p>Curious, self-driven, and always learning the next thing.</p>
+    </div>
+  </div>
+  <div class="about-right">
+    <div class="ig reveal d1">
+      <div class="ic"><div class="ic-l">Location</div><div class="ic-v">Hosur, Tamil Nadu</div></div>
+      <div class="ic"><div class="ic-l">Role</div><div class="ic-v">Prod. Support L2</div></div>
+      <div class="ic"><div class="ic-l">Company</div><div class="ic-v">HotelHub Pvt. Ltd.</div></div>
+      <div class="ic"><div class="ic-l">Since</div><div class="ic-v">Mar 2024</div></div>
+      <div class="ic"><div class="ic-l">Education</div><div class="ic-v">B.E. CSE — 8.84</div></div>
+      <div class="ic"><div class="ic-l">Languages</div><div class="ic-v">English · Tamil</div></div>
+    </div>
+    <div class="agile-box reveal d2">
+      <div class="ab-hd">Agile &amp; JIRA Practitioner</div>
+      <p class="ab-txt">We work in <strong>Agile sprints</strong> — every incident, hotfix, and feature flows through <strong>JIRA</strong>. Sprint planning, daily standups, backlog grooming, and retrospectives are part of how our team operates every single day.</p>
+      <div class="ab-tags">
+        <span class="abtag a">Sprint Planning</span>
+        <span class="abtag a">JIRA Ticketing</span>
+        <span class="abtag g">SLA Tracking</span>
+        <span class="abtag">Retrospectives</span>
+        <span class="abtag">Daily Standups</span>
+        <span class="abtag g">Backlog Grooming</span>
+        <span class="abtag a">Hotfix Pipelines</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="section">
+  <div class="sk-hd reveal">
+    <div class="s-eyebrow">Capabilities</div>
+    <h2 class="s-title">What I Work With</h2>
+  </div>
+  <div class="sk-grid">
+    <div class="sk-card reveal d1 hov">
+      <div class="sk-num">01</div>
+      <div class="sk-name">Production Support</div>
+      <div class="sk-tags">
+        <span class="sk-tag">L2 Incident Mgmt</span><span class="sk-tag">Root Cause Analysis</span><span class="sk-tag">SLA Management</span><span class="sk-tag">RCA Reports</span><span class="sk-tag">Stakeholder Comms</span><span class="sk-tag">Post-Incident Review</span>
+      </div>
+    </div>
+    <div class="sk-card reveal d2 hov">
+      <div class="sk-num">02</div>
+      <div class="sk-name">Observability</div>
+      <div class="sk-tags">
+        <span class="sk-tag">Splunk</span><span class="sk-tag">App Server Logs</span><span class="sk-tag">Web Server Logs</span><span class="sk-tag">Production DB Analysis</span><span class="sk-tag">Log Correlation</span><span class="sk-tag">Incident Timelines</span>
+      </div>
+    </div>
+    <div class="sk-card reveal d3 hov">
+      <div class="sk-num">03</div>
+      <div class="sk-name">Databases</div>
+      <div class="sk-tags">
+        <span class="sk-tag">SQL Server 2019/22</span><span class="sk-tag">MySQL</span><span class="sk-tag">Stored Procedures</span><span class="sk-tag">Query Optimisation</span><span class="sk-tag">Complex Joins</span>
+      </div>
+    </div>
+    <div class="sk-card reveal d1 hov">
+      <div class="sk-num">04</div>
+      <div class="sk-name">Dev Stack</div>
+      <div class="sk-tags">
+        <span class="sk-tag">C#</span><span class="sk-tag">ASP.NET MVC</span><span class="sk-tag">Entity Framework</span><span class="sk-tag">HTML5 · CSS3</span><span class="sk-tag">JavaScript</span><span class="sk-tag">jQuery</span>
+      </div>
+    </div>
+    <div class="sk-card reveal d2 hov">
+      <div class="sk-num">05</div>
+      <div class="sk-name">AI &amp; Learning</div>
+      <div class="sk-tags">
+        <span class="sk-tag">Claude (Anthropic)</span><span class="sk-tag">Google Gemini</span><span class="sk-tag">OpenAI API</span><span class="sk-tag">Prompt Engineering</span><span class="sk-tag">AI Exploration</span><span class="sk-tag">Self-Learning</span>
+      </div>
+    </div>
+    <div class="sk-card reveal d3 hov">
+      <div class="sk-num">06</div>
+      <div class="sk-name">Workflow &amp; Process</div>
+      <div class="sk-tags">
+        <span class="sk-tag">Agile / Scrum</span><span class="sk-tag">JIRA</span><span class="sk-tag">UAT Support</span><span class="sk-tag">Runbooks</span><span class="sk-tag">VS 2022 · VS Code</span><span class="sk-tag">Collaboration</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="section">
+  <div class="reveal">
+    <div class="s-eyebrow">Work History</div>
+    <h2 class="s-title">Where I Operate</h2>
+  </div>
+  <div class="exp-layout">
+    <div class="exp-left reveal d1">
+      <div class="exp-company-card">
+        <div class="ec-label">Company</div>
+        <div class="ec-name">HotelHub Technology Pvt. Ltd.</div>
+        <div class="ec-period">Mar 2024 — Present</div>
+        <span class="ec-type">Product-Based · SaaS</span>
+      </div>
+      <div class="exp-clients">
+        <div class="ecl-label">Key TMC Clients Supported</div>
+        <span class="ecl-tag">CWT</span>
+        <span class="ecl-tag">Flight Centre</span>
+        <span class="ecl-tag">Amex GBT</span>
+        <span class="ecl-tag">Sabre GDS</span>
+        <span class="ecl-tag">Travelport</span>
+        <span class="ecl-tag">Agoda</span>
+      </div>
+    </div>
+    <div class="exp-right reveal d2">
+      <div class="exp-role">Production Support Analyst — L2</div>
+      <div class="exp-subtitle">Global Hotel Booking SaaS · Bengaluru, Karnataka</div>
+      <div class="exp-section-label">Production Issue Management &amp; RCA</div>
+      <ul class="exp-ul">
+        <li>Handled end-to-end L2 production incidents across <strong>Agency Booking Tool, Traveller Booking Tool, Rate Optimiser, Allocation Management, and Payment modules.</strong></li>
+        <li>Performed deep root-cause analysis using <strong>Splunk logs, application server logs, web server logs, and production database records</strong> to identify failure points across the full system stack.</li>
+        <li>Queried and analysed <strong>Production SQL Server databases</strong> to trace booking failures, data inconsistencies, and API response issues — reviewing stored procedure execution and complex query results.</li>
+        <li>Correlated log events across App Server, Web Server, and database tiers to <strong>reconstruct incident timelines</strong> and pinpoint exact failure causes for GDS/API integration issues.</li>
+        <li>Documented RCA findings, contributed permanent fixes, and maintained <strong>post-incident reports</strong> to prevent recurrence.</li>
+        <li>Managed <strong>SLA compliance</strong> for enterprise TMC clients during critical production outages with clear stakeholder communication.</li>
+      </ul>
+      <div class="exp-section-label">Collaboration &amp; Platform Support</div>
+      <ul class="exp-ul">
+        <li>Collaborated with Dev and QA teams to reproduce issues, validate hotfixes, and support <strong>post-release production validation cycles.</strong></li>
+        <li>Maintained technical <strong>runbooks, troubleshooting guides, and knowledge-base articles</strong> to upskill team members and reduce repeat escalations.</li>
+        <li>Supported <strong>UAT testing phases</strong> and deployment sign-off for new feature releases on the HotelHub SaaS platform.</li>
+      </ul>
+      <div class="jira-box reveal d3">
+        <div class="jira-icon">📋</div>
+        <div class="jira-body">
+          <strong>Agile Methodology · JIRA · Scrum</strong>
+          <p>Every sprint, every incident, every deployment tracked through JIRA in a fully Agile Scrum setup — sprint planning, daily standups, backlog grooming, hotfix pipelines, and retrospectives keep the team aligned and production stable.</p>
+          <div class="jira-pills">
+            <span class="jp b">JIRA Ticketing</span><span class="jp g">Sprint Cycles</span><span class="jp">Daily Standups</span><span class="jp">Backlog Grooming</span><span class="jp b">Incident Tracking</span><span class="jp g">Retrospectives</span><span class="jp b">Hotfix Pipelines</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="section">
+  <div class="reveal">
+    <div class="s-eyebrow">Work &amp; Exploration</div>
+    <h2 class="s-title">Projects &amp; Interests</h2>
+  </div>
+  <div class="proj-grid">
+    <div class="proj-card wide reveal d1 hov">
+      <div>
+        <div class="proj-idx">01</div>
+        <div class="proj-cat">Internal Tool · Organisation-Wide Adoption</div>
+        <div class="proj-title">MySQL Log Tool</div>
+        <p class="proj-desc">Spotted a real problem: engineers wasting critical incident response time connecting to individual MySQL clients. Built a centralised internal tool from scratch — now adopted across the entire organisation at HotelHub, with continuous version releases.</p>
+        <ul class="proj-bullets">
+          <li><strong>Smart query auto-generation</strong> — input Session ID, Booking Request No. &amp; timestamp; tool picks the TMC, builds the optimised query, executes against target IP. Zero manual SQL.</li>
+          <li><strong>TMC radio-button selector</strong> — routes queries to correct client DB instance without schema knowledge.</li>
+          <li><strong>Right-click Parse</strong> — auto-detects XML or JSON in any cell and opens a formatted popup parser instantly.</li>
+          <li><strong>Dynamic WHERE clause filters</strong> — post-query refinement without re-running queries.</li>
+        </ul>
+        <div class="proj-tags">
+          <span class="proj-tag">C#</span><span class="proj-tag">ASP.NET</span><span class="proj-tag">MySQL</span><span class="proj-tag">XML/JSON Parsing</span><span class="proj-tag">Internal Tool</span><span class="proj-tag">Multi-IP</span>
+        </div>
+      </div>
+      <div class="code-mock">
+        <div class="cm-bar">
+          <div class="cm-dot" style="background:#ff5f57;"></div>
+          <div class="cm-dot" style="background:#ffbd2e;"></div>
+          <div class="cm-dot" style="background:#28c840;"></div>
+        </div>
+        <div class="cm-hd">// mysql_log_tool v3.2 — connected</div>
+        <div class="cm-line" style="width:85%;"></div>
+        <div class="cm-line"></div>
+        <div class="cm-line"></div>
+        <div class="cm-line"></div>
+        <div class="cm-line"></div>
+        <div class="cm-line"></div>
+        <div class="cm-status">▓ 47 rows fetched · TMC: CWT · ENV: Production</div>
+        <div class="cm-status2">⚡ Query auto-generated · XML parsed successfully</div>
+      </div>
+    </div>
+    <div class="proj-card reveal d2 hov no-bottom">
+      <div class="proj-idx">02</div>
+      <div class="proj-cat">Learning &amp; Exploration · AI Tools</div>
+      <div class="proj-title">Exploring AI — Claude, Gemini &amp; OpenAI</div>
+      <p class="proj-desc">Deeply passionate about AI and actively in the learning phase. Spending personal time studying Claude, Gemini, and OpenAI APIs — understanding how they work and how they can be applied to real engineering problems.</p>
+      <ul class="proj-bullets">
+        <li>Experimenting with <strong>Claude, Gemini, and OpenAI APIs</strong> — learning API patterns, prompt structures, and model behaviours.</li>
+        <li>Exploring <strong>prompt engineering</strong> to write effective prompts for technical tasks.</li>
+        <li>Keen to apply AI to <strong>production support workflows</strong> — faster incident triaging and pattern detection.</li>
+      </ul>
+      <div class="proj-tags">
+        <span class="proj-tag">Claude API</span><span class="proj-tag">Google Gemini</span><span class="proj-tag">OpenAI</span><span class="proj-tag">Prompt Engineering</span><span class="proj-tag">Self-Learning</span>
+      </div>
+    </div>
+    <div class="proj-card reveal d3 hov no-right no-bottom">
+      <div class="proj-idx">03</div>
+      <div class="proj-cat">Documentation · Process</div>
+      <div class="proj-title">RCA Knowledge Base &amp; Runbooks</div>
+      <p class="proj-desc">Turned every production incident into institutional knowledge — JIRA-linked RCA docs, operational runbooks, and troubleshooting guides that reduced repeat escalations and upskilled the support team.</p>
+      <ul class="proj-bullets">
+        <li>Structured <strong>JIRA-linked RCA reports</strong> for all critical production incidents.</li>
+        <li>Runbooks enabling junior members to <strong>independently handle tier-1 escalations.</strong></li>
+      </ul>
+      <div class="proj-tags">
+        <span class="proj-tag">Technical Writing</span><span class="proj-tag">RCA Docs</span><span class="proj-tag">Runbooks</span><span class="proj-tag">JIRA</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education" class="section">
+  <div class="reveal">
+    <div class="s-eyebrow">Academic Background</div>
+    <h2 class="s-title">Education</h2>
+  </div>
+  <div class="edu-grid">
+    <div class="edu-card reveal d1 hov">
+      <div class="edu-icon">🎓</div>
+      <div class="edu-deg">B.E. Computer Science &amp; Engineering</div>
+      <div class="edu-school">Vel Tech High Tech Dr. Rangarajan Dr. Sakunthala Engineering College, Chennai</div>
+      <div class="edu-score">8.84<span> / 10.0</span></div>
+      <div class="edu-year">2019 — 2023</div>
+    </div>
+    <div class="edu-card reveal d2 hov">
+      <div class="edu-icon">📚</div>
+      <div class="edu-deg">HSC — Class XII · CBSE</div>
+      <div class="edu-school">Asian Christian High School, Jeemangalam, Hosur</div>
+      <div class="edu-score">71.5<span>%</span></div>
+      <div class="edu-year">2017 — 2019</div>
+    </div>
+    <div class="edu-card reveal d3 hov">
+      <div class="edu-icon">🏫</div>
+      <div class="edu-deg">SSLC — Class X · CBSE</div>
+      <div class="edu-school">Asian Christian High School, Jeemangalam, Hosur</div>
+      <div class="edu-score">9.8<span> CGPA</span></div>
+      <div class="edu-year">2015 — 2017</div>
+    </div>
+  </div>
+  <div class="cert-strip reveal d1 hov">
+    <div class="cert-ico">🏅</div>
+    <div>
+      <div class="cert-name">Google Data Analytics — Foundation: Data, Data, Everywhere</div>
+      <div class="cert-by">Google · Authorized by Google · Coursera Certified</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section">
+  <div class="reveal">
+    <div class="s-eyebrow">Get In Touch</div>
+    <h2 class="s-title">Say Hello.</h2>
+  </div>
+  <div class="contact-wrap">
+    <div class="contact-left reveal d1">
+      <div class="contact-big">Let's<br><span>Connect</span></div>
+      <p class="contact-sub">Passionate about production engineering, building internal tools, and exploring AI. Reach out to connect, collaborate, or just talk tech.</p>
+    </div>
+    <div class="contact-right">
+      <a href="mailto:gsukumar2023@gmail.com" class="c-link hov">
+        <div class="c-left"><div class="c-type">Email</div><div class="c-val">gsukumar2023@gmail.com</div></div>
+        <span class="c-arr">→</span>
+      </a>
+      <a href="tel:+917548870409" class="c-link hov">
+        <div class="c-left"><div class="c-type">Phone</div><div class="c-val">+91 7548870409</div></div>
+        <span class="c-arr">→</span>
+      </a>
+      <a href="https://www.linkedin.com/in/sukumar-g-46b7a0336/" target="_blank" class="c-link hov">
+        <div class="c-left"><div class="c-type">LinkedIn</div><div class="c-val">linkedin.com/in/sukumar-g-46b7a0336</div></div>
+        <span class="c-arr">↗</span>
+      </a>
+      <a href="https://github.com/sukumar2001" target="_blank" class="c-link hov">
+        <div class="c-left"><div class="c-type">GitHub</div><div class="c-val">github.com/sukumar2001</div></div>
+        <span class="c-arr">↗</span>
+      </a>
+      <a href="https://hotelhub.com" target="_blank" class="c-link hov">
+        <div class="c-left"><div class="c-type">Current Company</div><div class="c-val">hotelhub.com</div></div>
+        <span class="c-arr">↗</span>
+      </a>
+      <div class="c-link" style="border-bottom:none;cursor:default;">
+        <div class="c-left"><div class="c-type">Location</div><div class="c-val">Hosur, Tamil Nadu — 635109</div></div>
+        <span style="color:var(--mid);">📍</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-logo">Sukumar G.</div>
+  <div class="ft-c">© 2026 Sukumar G — All rights reserved</div>
+  <div class="ft-r">Production Support Analyst L2 · HotelHub Technology</div>
+</footer>
+
+<script>
+/* HAMBURGER */
+const burger=document.getElementById('nav-burger');
+const mobMenu=document.getElementById('mob-menu');
+const mobClose=document.getElementById('mob-close');
+function openMenu(){mobMenu.classList.add('open');burger.classList.add('open');document.body.style.overflow='hidden';}
+function closeMenu(){mobMenu.classList.remove('open');burger.classList.remove('open');document.body.style.overflow='';}
+burger.addEventListener('click',openMenu);
+mobClose.addEventListener('click',closeMenu);
+document.querySelectorAll('.mob-link').forEach(l=>l.addEventListener('click',closeMenu));
+
+/* CURSOR */
+const cur=document.getElementById('cur'),curt=document.getElementById('curt');
+let tx=0,ty=0,ox=0,oy=0;
+document.addEventListener('mousemove',e=>{tx=e.clientX;ty=e.clientY;cur.style.left=tx+'px';cur.style.top=ty+'px';});
+(function loop(){ox+=(tx-ox)*.1;oy+=(ty-oy)*.1;curt.style.left=ox+'px';curt.style.top=oy+'px';requestAnimationFrame(loop);})();
+
+/* SCROLL REVEAL */
+const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on');}),{threshold:.08});
+document.querySelectorAll('.reveal').forEach(r=>obs.observe(r));
+
+/* NAV ACTIVE */
+const secs=document.querySelectorAll('section[id]');
+const nls=document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll',()=>{
+  let active='';
+  secs.forEach(s=>{if(window.scrollY>=s.offsetTop-200)active=s.id;});
+  nls.forEach(a=>{a.style.color=a.getAttribute('href')==='#'+active?'var(--ink)':'';});
+});
+</script>
+</body>
+</html>
